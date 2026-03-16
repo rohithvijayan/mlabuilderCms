@@ -1,0 +1,349 @@
+
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  .wrap {
+    background: #ffffff;
+    color: #111;
+    border-radius: var(--border-radius-lg);
+    overflow: hidden;
+    font-family: 'Georgia', serif;
+    width: 100%;
+  }
+
+  .idea-tag {
+    background: #C0392B;
+    color: #fff;
+    font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+    padding: 5px 14px; font-family: sans-serif;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .dot-w { width: 6px; height: 6px; background: #fff; border-radius: 50%; display: inline-block; }
+
+  .nav {
+    background: #fff;
+    border-bottom: 1px solid #e8e8e8;
+    padding: 0 20px; height: 52px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-brand { font-size: 13px; font-family: 'Georgia', serif; color: #111; letter-spacing: -0.01em; }
+  .nav-brand span { color: #C0392B; }
+  .nav-links { display: flex; gap: 18px; }
+  .nav-links a { font-size: 11px; font-family: sans-serif; color: #888; text-decoration: none; }
+  .nav-links a.active { color: #C0392B; border-bottom: 1.5px solid #C0392B; padding-bottom: 1px; font-weight: 700; }
+
+  .hero {
+    position: relative; height: 340px;
+    background: #C0392B;
+    overflow: hidden; display: flex; align-items: flex-end; padding: 28px 24px;
+  }
+  .hero-photo-placeholder {
+    position: absolute; right: 0; top: 0; bottom: 0; width: 44%;
+    background: rgba(0,0,0,0.15);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .hero-photo-silhouette {
+    width: 120px; height: 160px;
+    background: rgba(255,255,255,0.12);
+    border-radius: 60px 60px 20px 20px;
+    border: 1px solid rgba(255,255,255,0.3);
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(255,255,255,0.5); font-size: 11px;
+    font-family: sans-serif; letter-spacing: 0.1em; text-transform: uppercase;
+  }
+  .hero-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to right, rgba(192,57,43,0.98) 0%, rgba(192,57,43,0.82) 52%, rgba(192,57,43,0.1) 100%);
+  }
+  .hero-content { position: relative; z-index: 2; max-width: 58%; }
+  .hero-party-pill {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.35);
+    border-radius: 100px; padding: 3px 10px;
+    font-size: 9px; color: #fff; font-weight: 700;
+    letter-spacing: 0.12em; text-transform: uppercase; font-family: sans-serif;
+    margin-bottom: 10px;
+  }
+  .hero-name { font-size: 38px; font-weight: 700; line-height: 1.1; letter-spacing: -0.03em; color: #fff; margin-bottom: 8px; }
+  .hero-tagline { font-size: 13px; font-family: sans-serif; color: rgba(255,255,255,0.8); margin-bottom: 16px; line-height: 1.55; }
+  .hero-btns { display: flex; gap: 8px; margin-bottom: 20px; }
+  .btn-white { background: #fff; color: #C0392B; border: none; border-radius: 100px; padding: 7px 16px; font-size: 11px; font-weight: 700; font-family: sans-serif; cursor: pointer; }
+  .btn-outline { background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,0.6); border-radius: 100px; padding: 7px 16px; font-size: 11px; font-family: sans-serif; cursor: pointer; }
+
+  .stats-row { display: flex; gap: 0; border-top: 1px solid rgba(255,255,255,0.2); }
+  .stat-item { flex: 1; padding: 10px 12px 4px; border-right: 1px solid rgba(255,255,255,0.15); }
+  .stat-item:last-child { border-right: none; }
+  .stat-num { font-size: 22px; font-weight: 700; color: #fff; font-family: 'Georgia', serif; line-height: 1; }
+  .stat-num span { color: rgba(255,255,255,0.6); font-size: 16px; }
+  .stat-label { font-size: 9px; color: rgba(255,255,255,0.55); font-family: sans-serif; letter-spacing: 0.1em; text-transform: uppercase; margin-top: 2px; }
+
+  .label-badge {
+    display: inline-block;
+    background: #C0392B;
+    color: #fff;
+    font-size: 10px; font-weight: 700; letter-spacing: 0.15em;
+    text-transform: uppercase; padding: 3px 10px; border-radius: 4px;
+    font-family: sans-serif;
+  }
+
+  .section { padding: 28px 20px; background: #fff; }
+  .section-alt { background: #f7f7f7; }
+  .section-red { background: #C0392B; }
+  .section-black { background: #111; }
+
+  .section-title { font-size: 26px; font-weight: 700; color: #111; letter-spacing: -0.025em; line-height: 1.2; }
+  .section-title-white { font-size: 26px; font-weight: 700; color: #fff; letter-spacing: -0.025em; line-height: 1.2; }
+  .section-sub { font-size: 12px; font-family: sans-serif; color: #888; margin-top: 6px; max-width: 320px; line-height: 1.6; }
+
+  .filter-bar { display: flex; gap: 6px; margin-bottom: 16px; flex-wrap: wrap; }
+  .filter-pill { font-size: 10px; padding: 4px 12px; border-radius: 100px; border: 1.5px solid #ddd; color: #666; font-family: sans-serif; cursor: pointer; background: #fff; }
+  .filter-pill.active { background: #C0392B; color: #fff; border-color: #C0392B; font-weight: 700; }
+
+  .cards-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .project-card { background: #fff; border: 1.5px solid #ebebeb; border-radius: 16px; overflow: hidden; }
+  .project-card:hover { border-color: #C0392B; }
+  .card-img { height: 90px; display: flex; align-items: center; justify-content: center; font-size: 9px; color: #bbb; text-transform: uppercase; letter-spacing: 0.12em; font-family: sans-serif; background: #f3f3f3; }
+  .card-img-road { background: #f5f0ee; }
+  .card-img-health { background: #eef5f0; }
+  .card-img-edu { background: #eeeef5; }
+  .card-img-water { background: #eef2f5; }
+  .card-body { padding: 10px; }
+  .card-badges { display: flex; gap: 5px; margin-bottom: 6px; flex-wrap: wrap; }
+  .badge-cat { font-size: 9px; font-family: sans-serif; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; background: #fdf0ef; color: #C0392B; border: 1px solid #f5c5c0; padding: 2px 7px; border-radius: 4px; }
+  .badge-welfare { background: #eef7f3; color: #1a7a54; border: 1px solid #b8dece; font-size: 9px; font-family: sans-serif; padding: 2px 7px; border-radius: 4px; font-weight: 700; }
+  .badge-done { background: #eef7f3; color: #1a7a54; border: 1px solid #b8dece; font-size: 9px; font-family: sans-serif; padding: 2px 7px; border-radius: 4px; }
+  .badge-ongoing { background: #fff8ec; color: #a05e10; border: 1px solid #f5d99a; font-size: 9px; font-family: sans-serif; padding: 2px 7px; border-radius: 4px; }
+  .card-title { font-size: 13px; font-weight: 700; color: #111; line-height: 1.3; margin-bottom: 4px; font-family: 'Georgia', serif; }
+  .card-desc { font-size: 11px; color: #777; font-family: sans-serif; line-height: 1.5; margin-bottom: 8px; }
+  .card-meta { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #f0f0f0; padding-top: 6px; }
+  .card-budget { font-size: 11px; font-weight: 700; color: #333; font-family: sans-serif; }
+  .card-year { font-size: 10px; color: #bbb; font-family: sans-serif; }
+
+  .timeline-item { display: flex; gap: 14px; margin-bottom: 14px; padding-bottom: 14px; border-bottom: 1px solid #ebebeb; }
+  .timeline-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .timeline-year-col { width: 44px; flex-shrink: 0; }
+  .timeline-year { font-size: 13px; font-weight: 700; color: #C0392B; font-family: 'Georgia', serif; }
+  .timeline-card { flex: 1; background: #fff; border: 1.5px solid #ebebeb; border-radius: 12px; padding: 10px 12px; }
+  .timeline-card-badge { display: inline-block; background: #C0392B; color: #fff; font-size: 8px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 2px 7px; border-radius: 3px; font-family: sans-serif; margin-bottom: 5px; }
+  .timeline-card-badge.care { background: #1a7a54; }
+  .timeline-card-badge.welfare { background: #1a7a54; }
+  .timeline-card-title { font-size: 13px; font-weight: 700; color: #111; font-family: 'Georgia', serif; margin-bottom: 3px; }
+  .timeline-card-desc { font-size: 11px; color: #777; font-family: sans-serif; line-height: 1.5; }
+
+  .gallery-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+  .gallery-item { border-radius: 10px; overflow: hidden; aspect-ratio: 4/3; display: flex; align-items: center; justify-content: center; font-size: 9px; color: rgba(255,255,255,0.4); font-family: sans-serif; letter-spacing: 0.1em; text-transform: uppercase; }
+  .gi1 { background: #d4d4d4; }
+  .gi2 { background: #e0e0e0; }
+  .gi3 { background: #c8c8c8; }
+  .gi4 { background: #dcdcdc; }
+  .gi5 { background: #d0d0d0; }
+  .gi6 { background: #e4e4e4; }
+
+  .contact-split { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .contact-label-sm { font-size: 9px; color: rgba(255,255,255,0.55); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 10px; font-family: sans-serif; }
+  .contact-title { font-size: 22px; font-weight: 700; color: #fff; font-family: 'Georgia', serif; letter-spacing: -0.02em; margin-bottom: 16px; }
+  .contact-item { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
+  .ci-icon { width: 32px; height: 32px; border-radius: 8px; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.25); flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+  .ci-dot { width: 10px; height: 10px; background: rgba(255,255,255,0.6); border-radius: 2px; }
+  .ci-meta { font-size: 9px; color: rgba(255,255,255,0.5); letter-spacing: 0.1em; text-transform: uppercase; font-family: sans-serif; }
+  .ci-val { font-size: 12px; color: #fff; margin-top: 1px; font-family: sans-serif; }
+  .btn-whatsapp { display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.12); border: 1.5px solid rgba(255,255,255,0.3); color: #fff; border-radius: 100px; padding: 6px 14px; font-size: 11px; font-family: sans-serif; font-weight: 700; cursor: pointer; margin-top: 4px; }
+  .contact-form { background: #fff; border-radius: 14px; padding: 14px; }
+  .form-label { font-size: 10px; color: #999; letter-spacing: 0.08em; margin-bottom: 5px; font-family: sans-serif; }
+  .form-input { width: 100%; background: #f7f7f7; border: 1.5px solid #e8e8e8; color: #111; border-radius: 7px; padding: 8px 10px; font-size: 12px; font-family: sans-serif; margin-bottom: 10px; }
+  .form-textarea { width: 100%; background: #f7f7f7; border: 1.5px solid #e8e8e8; color: #111; border-radius: 7px; padding: 8px 10px; font-size: 12px; font-family: sans-serif; min-height: 54px; resize: none; margin-bottom: 10px; }
+  .form-submit { width: 100%; background: #C0392B; color: #fff; border: none; border-radius: 7px; padding: 9px; font-size: 12px; font-weight: 700; cursor: pointer; font-family: sans-serif; }
+
+  .footer { background: #111; padding: 14px 20px; border-top: 3px solid #C0392B; display: flex; justify-content: space-between; align-items: center; }
+  .footer-name { font-size: 13px; font-family: 'Georgia', serif; color: #fff; }
+  .footer-sub { font-size: 9px; color: rgba(255,255,255,0.35); margin-top: 1px; font-family: sans-serif; }
+  .footer-right { font-size: 9px; color: rgba(255,255,255,0.2); font-family: sans-serif; }
+
+  .sec-header-mb { margin-bottom: 18px; }
+  .divider-red { height: 3px; background: #C0392B; }
+</style>
+
+<div class="wrap">
+  <div class="idea-tag"><span class="dot-w"></span> CPIM MLA Template — Light · Red · White · Black</div>
+
+  <nav class="nav">
+    <div class="nav-brand">Adv. Rajan Kumar · <span>Kozhikode North</span></div>
+    <div class="nav-links">
+      <a href="#" class="active">Projects</a>
+      <a href="#">Timeline</a>
+      <a href="#">Gallery</a>
+      <a href="#">Contact</a>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <div class="hero-photo-placeholder">
+      <div class="hero-photo-silhouette">Photo</div>
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-party-pill">
+        <span style="width:5px;height:5px;background:#fff;border-radius:50%;display:inline-block"></span>
+        CPIM · MLA Since 2021
+      </div>
+      <div class="hero-name">Adv. Rajan<br>Kumar</div>
+      <div class="hero-tagline">Working for the people of Kozhikode North —<br>every family, every ward, every day.</div>
+      <div class="hero-btns">
+        <button class="btn-white">View Projects ↗</button>
+        <button class="btn-outline">Contact Office</button>
+      </div>
+      <div class="stats-row">
+        <div class="stat-item"><div class="stat-num">84<span>+</span></div><div class="stat-label">Projects</div></div>
+        <div class="stat-item"><div class="stat-num">₹320<span>Cr</span></div><div class="stat-label">Investment</div></div>
+        <div class="stat-item"><div class="stat-num">12K<span>+</span></div><div class="stat-label">Families</div></div>
+        <div class="stat-item"><div class="stat-num">47<span>km</span></div><div class="stat-label">Roads</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider-red"></div>
+
+  <div class="section">
+    <div class="sec-header-mb">
+      <div class="label-badge" style="margin-bottom:8px">Development Work</div>
+      <div class="section-title" style="margin-top:6px">Projects &<br>Achievements</div>
+      <div class="section-sub">Verified, ground-level development across roads, health, education, water and housing.</div>
+    </div>
+    <div class="filter-bar">
+      <div class="filter-pill active">All</div>
+      <div class="filter-pill">Road</div>
+      <div class="filter-pill">Health</div>
+      <div class="filter-pill">Education</div>
+      <div class="filter-pill">Water</div>
+      <div class="filter-pill">Housing</div>
+    </div>
+    <div class="cards-grid">
+      <div class="project-card">
+        <div class="card-img card-img-road">Road Photo</div>
+        <div class="card-body">
+          <div class="card-badges"><span class="badge-cat">Road</span><span class="badge-done">● Completed</span></div>
+          <div class="card-title">NH Bypass Road Widening</div>
+          <div class="card-desc">4-lane expansion connecting major junctions across 12km stretch.</div>
+          <div class="card-meta"><span class="card-budget">₹48 Cr</span><span class="card-year">2023 →</span></div>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="card-img card-img-health">Health Photo</div>
+        <div class="card-body">
+          <div class="card-badges"><span class="badge-cat">Health</span><span class="badge-ongoing">● Ongoing</span></div>
+          <div class="card-title">PHC Upgrade & Equipment</div>
+          <div class="card-desc">Modern diagnostic equipment across 6 primary health centres.</div>
+          <div class="card-meta"><span class="card-budget">₹12 Cr</span><span class="card-year">2024 →</span></div>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="card-img card-img-edu">Education Photo</div>
+        <div class="card-body">
+          <div class="card-badges"><span class="badge-cat">Education</span><span class="badge-done">● Completed</span></div>
+          <div class="card-title">Smart Classrooms — 18 Schools</div>
+          <div class="card-desc">Digital infrastructure installed, benefiting 14,000 students.</div>
+          <div class="card-meta"><span class="card-budget">₹8 Cr</span><span class="card-year">2023 →</span></div>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="card-img card-img-water">Water Photo</div>
+        <div class="card-body">
+          <div class="card-badges"><span class="badge-cat">Water</span><span class="badge-welfare">● Welfare</span></div>
+          <div class="card-title">Drinking Water for 3,200 Families</div>
+          <div class="card-desc">Pipeline network reaching underserved tribal hamlets in 4 panchayats.</div>
+          <div class="card-meta"><span class="card-budget">₹6 Cr</span><span class="card-year">2022 →</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section section-alt">
+    <div class="sec-header-mb">
+      <div class="label-badge" style="margin-bottom:8px">Journey</div>
+      <div class="section-title" style="margin-top:6px">Milestones &<br>Key Achievements</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year-col"><div class="timeline-year">2021</div></div>
+      <div class="timeline-card">
+        <div class="timeline-card-badge">Election</div>
+        <div class="timeline-card-title">Elected MLA with historic margin of 18,420 votes</div>
+        <div class="timeline-card-desc">Largest mandate in constituency history over the last three elections.</div>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year-col"><div class="timeline-year">2022</div></div>
+      <div class="timeline-card">
+        <div class="timeline-card-badge welfare">Welfare</div>
+        <div class="timeline-card-title">Kudumbashree housing — 840 families received homes</div>
+        <div class="timeline-card-desc">State's largest single-constituency housing project under Life Mission.</div>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year-col"><div class="timeline-year">2023</div></div>
+      <div class="timeline-card">
+        <div class="timeline-card-badge">Progress</div>
+        <div class="timeline-card-title">₹100 Cr development package announced</div>
+        <div class="timeline-card-desc">Package covers roads, hospitals, and school infrastructure over 3 years.</div>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year-col"><div class="timeline-year">2024</div></div>
+      <div class="timeline-card">
+        <div class="timeline-card-badge care">Care</div>
+        <div class="timeline-card-title">24×7 medical camps for senior citizens</div>
+        <div class="timeline-card-desc">Free health camps reaching 11,000 elderly residents across 22 wards.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="sec-header-mb">
+      <div class="label-badge" style="margin-bottom:8px">Visual Record</div>
+      <div class="section-title" style="margin-top:6px">Gallery</div>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item gi1">Image</div>
+      <div class="gallery-item gi2">Image</div>
+      <div class="gallery-item gi3">Image</div>
+      <div class="gallery-item gi4">Image</div>
+      <div class="gallery-item gi5">Image</div>
+      <div class="gallery-item gi6">Image</div>
+    </div>
+  </div>
+
+  <div class="section section-red">
+    <div class="contact-split">
+      <div>
+        <div class="contact-label-sm">Get in Touch</div>
+        <div class="contact-title">Contact the<br>MLA Office</div>
+        <div class="contact-item">
+          <div class="ci-icon"><div class="ci-dot"></div></div>
+          <div><div class="ci-meta">Address</div><div class="ci-val">MLA Office, Kozhikode North,<br>Kerala 673001</div></div>
+        </div>
+        <div class="contact-item">
+          <div class="ci-icon"><div class="ci-dot" style="border-radius:50%"></div></div>
+          <div><div class="ci-meta">Phone</div><div class="ci-val">+91 495 000 0000</div></div>
+        </div>
+        <div class="contact-item">
+          <div class="ci-icon"><div class="ci-dot" style="border-radius:4px 4px 0 0"></div></div>
+          <div><div class="ci-meta">Email</div><div class="ci-val">office@rajanmla.in</div></div>
+        </div>
+        <button class="btn-whatsapp">WhatsApp the office</button>
+      </div>
+      <div class="contact-form">
+        <div class="form-label">Your Name</div>
+        <div class="form-input" style="color:#bbb">Name here...</div>
+        <div class="form-label">Your Message</div>
+        <div class="form-textarea" style="color:#bbb">Write your message...</div>
+        <button class="form-submit">Send Message</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div>
+      <div class="footer-name">Adv. Rajan Kumar · Kozhikode North</div>
+      <div class="footer-sub">Kerala Legislative Assembly · CPIM · LDF</div>
+    </div>
+    <div class="footer-right">Built with Prathinidhi · © 2025</div>
+  </div>
+</div>
